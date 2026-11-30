@@ -63,6 +63,7 @@ PYBIND11_MODULE(bibliotheque_cpp, m) {
         .def("getAllBooks", &Library::getAllBooks,
              py::return_value_policy::reference_internal)
         .def("addUser", &Library::addUser, py::arg("user"))
+        .def("removeUser", &Library::removeUser, py::arg("userId"))
         .def("findUserById", &Library::findUserById, py::arg("userId"),
              py::return_value_policy::reference_internal)
         .def("getAllUsers", &Library::getAllUsers,

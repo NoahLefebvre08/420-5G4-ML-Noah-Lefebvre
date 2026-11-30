@@ -66,7 +66,17 @@ def main():
         assert bibliotheque.findBookByISBN("9782070612758").getAvailability() is True
         print("Emprunt / retour OK")
 
-        # 5. Sauvegarde puis rechargement dans une nouvelle Library.
+        # 5. Ajout puis suppression d'un utilisateur (removeUser).
+        nouvel_utilisateur = bibliotheque_cpp.User("Utilisateur test", "USR999")
+        bibliotheque.addUser(nouvel_utilisateur)
+        assert bibliotheque.findUserById("USR999") is not None
+        assert bibliotheque.removeUser("USR999") is True
+        assert bibliotheque.removeUser("USR999") is False
+        assert bibliotheque.findUserById("USR999") is None
+        assert len(bibliotheque.getAllUsers()) == nombre_utilisateurs
+        print("Ajout / suppression d'un utilisateur OK")
+
+        # 6. Sauvegarde puis rechargement dans une nouvelle Library.
         assert fichier.saveLibraryData(bibliotheque) is True
 
         rechargee = bibliotheque_cpp.Library()
